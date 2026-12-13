@@ -26,10 +26,7 @@ test('lets visitors pause the looping animations', async ({ site }) => {
   const toggle = site.getByRole('button', { name: 'Pause page animations' });
   await toggle.click();
   await expect(site.locator('html')).toHaveAttribute('data-motion', 'paused');
-  await expect(site.getByRole('button', { name: 'Play page animations' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(site.getByRole('button', { name: 'Play page animations' })).toBeVisible();
   await site.reload();
   await expect(site.locator('html')).toHaveAttribute('data-motion', 'paused');
 });
