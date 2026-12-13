@@ -34,7 +34,6 @@ export function Outro() {
             size="xs"
             mt="md"
             onClick={() => setMotionPaused(!motionPaused)}
-            aria-pressed={motionPaused}
             leftSection={
               motionPaused ? (
                 <IconPlayerPlay size={14} aria-hidden="true" />

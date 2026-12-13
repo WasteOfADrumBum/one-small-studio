@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Alert, Button, Select, SimpleGrid, Textarea, TextInput } from '@mantine/core';
 import { IconCheck, IconSend } from '@tabler/icons-react';
 import { contactReasons, contactSchema, type ContactInput } from '@/lib/contact';
@@ -17,6 +17,12 @@ export function Contact() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [failure, setFailure] = useState('');
   const form = useRef<HTMLFormElement>(null);
+  const sentAlert = useRef<HTMLDivElement>(null);
+
+  // The form unmounts on success, so move focus to the confirmation instead of the page body.
+  useEffect(() => {
+    if (state === 'sent') sentAlert.current?.focus();
+  }, [state]);
 
   const set = <K extends keyof ContactInput>(key: K, value: ContactInput[K]) =>
     setValues((v) => ({ ...v, [key]: value }));
@@ -92,7 +98,13 @@ export function Contact() {
           </div>
 
           {state === 'sent' ? (
-            <Alert color="crimson" icon={<IconCheck />} title="Message received">
+            <Alert
+              ref={sentAlert}
+              tabIndex={-1}
+              color="crimson"
+              icon={<IconCheck />}
+              title="Message received"
+            >
               Thanks for reaching out. I&apos;ll get back to you at the email you gave.
             </Alert>
           ) : (
