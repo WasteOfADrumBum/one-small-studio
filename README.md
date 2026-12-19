@@ -63,3 +63,9 @@ and `CONTACT_TO` in Vercel's Production environment; see `.env.example`.
 - Release evidence: [docs/release/studio-release-evidence.md](docs/release/studio-release-evidence.md)
 - Acceptance record for sign-off: [docs/release/studio-release-acceptance.md](docs/release/studio-release-acceptance.md)
 - Future work: [ROADMAP.md](ROADMAP.md)
+- Reporting a vulnerability: [SECURITY.md](SECURITY.md)
+- Protection of `main`: [.github/rulesets/main.json](.github/rulesets/main.json) mirrors the
+  active "Protect main" ruleset (pull request required, `gate` check required and up to date, no
+  force push or deletion, no bypass list). If it is ever lost, re-create it at
+  https://github.com/WasteOfADrumBum/one-small-studio/settings/rules (New ruleset > Import a
+  ruleset).
