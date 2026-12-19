@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { headersFor, readVercelConfig, rewriteFor, sourcePattern } from './vercel-config.js';
+import {
+  headersFor,
+  readVercelConfig,
+  redirectFor,
+  rewriteFor,
+  sourcePattern,
+} from './vercel-config.js';
 
 const config = readVercelConfig();
 
@@ -51,5 +57,47 @@ describe('vercel.json as the test server reads it', () => {
     expect(() => sourcePattern('/(\\d+)')).toThrow(/Unsupported/);
     expect(sourcePattern('/assets/(.*)').test('/assets/a/b.js')).toBe(true);
     expect(sourcePattern('/((?!api/).*)').test('/api/x')).toBe(false);
+  });
+
+  it('sends the production vercel.app address to the custom domain, keeping path and query', () => {
+    expect(redirectFor(config, 'one-small-studio.vercel.app', '/')).toEqual({
+      status: 308,
+      location: 'https://studio.onesmall.company/',
+    });
+    expect(
+      redirectFor(config, 'One-Small-Studio.vercel.app:443', '/api/health', '?a=1&b=two'),
+    ).toEqual({ status: 308, location: 'https://studio.onesmall.company/api/health?a=1&b=two' });
+    expect(redirectFor(config, 'one-small-studio.vercel.app', '/some/deep/path')?.location).toBe(
+      'https://studio.onesmall.company/some/deep/path',
+    );
+  });
+
+  it('leaves the custom domain, previews and the local server alone', () => {
+    for (const host of [
+      'studio.onesmall.company',
+      'one-small-studio-git-fix-something-task-forge3.vercel.app',
+      'one-small-studio-a1b2c3d4e-task-forge3.vercel.app',
+      'one-small-studio-task-forge3.vercel.app',
+      'localhost:4173',
+      '',
+    ]) {
+      expect(redirectFor(config, host, '/', '?x=1')).toBeNull();
+    }
+  });
+
+  it('refuses redirects it cannot emulate instead of ignoring them', () => {
+    const odd = (rule: object) => ({ ...config, redirects: [rule as never] });
+    const base = {
+      source: '/:path*',
+      destination: 'https://example.com/:path*',
+      has: [{ type: 'host', value: 'a.example' }],
+    };
+    expect(() => redirectFor(odd({ ...base, source: '/blog/:slug' }), 'a.example', '/')).toThrow(
+      /Unsupported/,
+    );
+    expect(() => redirectFor(odd({ ...base, has: [] }), 'a.example', '/')).toThrow(/Unsupported/);
+    expect(() =>
+      redirectFor(odd({ ...base, has: [{ type: 'header', value: 'x' }] }), 'a.example', '/'),
+    ).toThrow(/Unsupported/);
   });
 });

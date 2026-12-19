@@ -2,6 +2,7 @@
  * Serves the production build the way Vercel does, for the browser tests and for a local
  * production preview (`npm run preview:prod`):
  *
+ * - the host redirects in vercel.json (one-small-studio.vercel.app to the custom domain);
  * - static files from dist/ first, then the rewrites in vercel.json (SPA fallback to index.html);
  * - every response gets the headers vercel.json assigns to its path;
  * - /api/* goes to the same Express app that api/index.ts hands to Vercel.
@@ -19,7 +20,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { installMailSink, sinkMails } from './testing/mail-sink.js';
-import { headersFor, readVercelConfig, rewriteFor } from './vercel-config.js';
+import { headersFor, readVercelConfig, redirectFor, rewriteFor } from './vercel-config.js';
 
 process.env.RESEND_API_KEY = 're_sink_not_a_real_key';
 process.env.CONTACT_TO = 'inbox@sink.invalid';
@@ -55,6 +56,16 @@ server.use((req, res, next) => {
   }
   res.set(headers);
   next();
+});
+
+// Host redirects from vercel.json (the vercel.app address to the custom domain). Tests reach this
+// server as localhost, so it only fires when a request sends one of those hosts on purpose.
+server.use((req, res, next) => {
+  const q = req.originalUrl.indexOf('?');
+  const search = q === -1 ? '' : req.originalUrl.slice(q);
+  const redirect = redirectFor(config, req.headers.host ?? '', req.path, search);
+  if (!redirect) return next();
+  res.redirect(redirect.status, redirect.location);
 });
 
 // Test-only controls. They exist on this server and nowhere else.

@@ -58,7 +58,9 @@ any of them, redeploy production for the change to take effect.
 - Every pull request gets a Vercel preview URL (protected by Vercel Authentication, so only Josh's
   Vercel account can open it).
 - Merging to `main` deploys to production automatically: `studio.onesmall.company` and
-  `one-small-studio.vercel.app`.
+  `one-small-studio.vercel.app`. The second one only answers a 308 redirect to the first, with the
+  path and query kept (`redirects` in `vercel.json`), so the site has one public address. Preview
+  URLs are not redirected.
 - Merge only with the `gate` check green. Release approval belongs to Josh.
 - After each production deployment, `.github/workflows/smoke.yml` checks the live site read-only
   and opens a `production-smoke` issue if it fails (see [ci/README.md](ci/README.md)).
