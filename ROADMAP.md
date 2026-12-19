@@ -38,12 +38,18 @@ and screen reader checks as tested; see the acceptance record.
 ### 3. Send the vercel.app address to the custom domain (P2)
 
 - **Purpose:** one public address for visitors and search engines.
-- **Scope:** decide whether `one-small-studio.vercel.app` should be public. If yes, set Vercel
-  Deployment Protection to Standard and add a host redirect in `vercel.json` to
-  `https://studio.onesmall.company`.
+- **Done in code:** `vercel.json` redirects every request whose host is exactly
+  `one-small-studio.vercel.app` to `https://studio.onesmall.company` with a 308, keeping the path
+  and query string. Preview URLs (`one-small-studio-git-*.vercel.app`,
+  `*-task-forge3.vercel.app`) and the custom domain do not match, so they are untouched.
+  `server/vercel-config.test.ts` covers both sides and the local production server applies the same
+  rule.
+- **Still Josh's:** Vercel Deployment Protection runs before the redirect, so an anonymous visitor
+  sees the 308 only if the vercel.app address is not behind Vercel Authentication. Set it to
+  Standard in the Vercel dashboard if it is not already (Project > Settings > Deployment
+  Protection).
 - **Acceptance:** the vercel.app address answers 308 to the custom domain for an anonymous visitor;
   previews stay protected.
-- **Dependencies:** Josh's choice on Deployment Protection (Vercel dashboard).
 
 ### 4. Error alerting (P3)
 
