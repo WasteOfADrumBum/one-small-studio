@@ -15,8 +15,12 @@ import { gzipSync } from 'node:zlib';
 const KB = 1024;
 const BUDGETS = {
   // Measured: 252.8 KiB gzip in one entry chunk (React, Mantine, GSAP, Motion, the site).
+  // Motion 15 (2026-12-19): 267.9 KiB gzip in all, of which 259.0 KiB is the entry chunk.
   jsGzip: 280 * KB,
-  jsFiles: 1,
+  // Motion 15 loads its layout, drag and measure features on demand, so the build emits the entry
+  // chunk plus four small chunks (runtime, measure, drag-measure, layout-fetched; 18.5 KiB gzip
+  // together). One spare file is allowed; more than that means something new was split off.
+  jsFiles: 6,
   // Measured: 64.1 KiB gzip.
   cssGzip: 72 * KB,
   // Measured: largest cover 201.6 KiB (the-beauty-of-surrender.jpg).
