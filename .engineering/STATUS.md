@@ -1,38 +1,30 @@
-<!-- generated from .engineering/state.json (revision 9); edit state.json through a checkpoint, not this file -->
+<!-- generated from .engineering/state.json (revision 10); edit state.json through a checkpoint, not this file -->
 
 # one-small-studio: development status
 
 All values are **agent-reported**, not independently verified. Check GitHub before relying on them.
 
-- Milestone: Post-release polish
-- Active task: studio-pr-30: PR #30: condense the story timeline (transport row, Era/Year ruler, tracks) on phones only
-- Branch: `claude/project-thread-s54c2v` · PR #30
-- Recorded commit: `a0e4ed6` on `claude/project-thread-s54c2v`
-- Last checkpoint: 2026-11-12T02:08:48Z by Claude Code
+- Milestone: Studio 1.0 released and owner-approved; maintenance
+- Active task: none recorded
+- Branch: `main`
+- Recorded commit: `c19e305` on `main`
+- Last checkpoint: 2026-12-28T16:14:09Z by Claude Code
 
 ## Next action
 
-Merge PR #28 after its gate passes; check its push run on main and the deployment smoke. Owner: turn on Vercel Deployment Checks for gate and add a main ruleset (docs/ci/README.md).
+Nothing queued for agents. Next options are owner calls in ROADMAP (items 3 and 4).
 
 ## Completed
 
-- PR #30 opened: phone-only (<=48em) condensed timeline in Story.module.css; story section screenshots at 1024/1279/1440/2318 byte-identical before and after
-- PR #28 merged to main as c833e03 (CI/CD in pinned Playwright image)
-- PR #24 merged by Joshua Small as ad79b90 (2026-11-06 17:34 UTC): parallel CI with one gate, Firefox/WebKit critical journeys, real-API browser tests, security scans, CodeQL, production smoke
-- Production deployment dpl_4wTowxZNhSNuX6xEPfEyiUuwTXR6 from ad79b90 READY; no runtime errors in the following hour (Vercel MCP)
-- [withheld: possible sensitive data]
-- [withheld: possible sensitive data]
-- [withheld: possible sensitive data]
-- PR #28: browser, cross-browser and smoke jobs run in mcr.microsoft.com/playwright:v1.63.0-noble pinned by digest; scripts/ci/playwright-image.test.ts keeps it matched to package.json.
-- [withheld: possible sensitive data]
-- Score recorded in docs/ci/requirements-evidence.md: 89/100; remaining 11 are two owner settings
-- PR #21 merged by Joshua Small as 4c46d0d: acceptance record shows checks A (headers) and B (screen reader) as owner-reported tested
-- Share card: public/og-image.png redrawn from scripts/og-image/card.html (npm run og:image); twitter:* tags added; src/lib/share-card.test.ts (PR #22, merged as 6268635)
-- Owner-reported (Joshua Small, project thread, 2026-11-02 18:15 UTC): 'A and B were tested' (live headers check and screen reader check); no failures reported. Recorded in the acceptance record (PR #21)
+- PR #30 (phone timeline) merged 2026-11-06
+- Dec 2026 audit PRs merged: #49 vercel.app redirect, #50 SECURITY.md and ruleset file, #51, #52 semver, #55
+- PR #53 (2026-12-19): ModsPack release check in advisory mode
+- PR #59 (2026-12-26): product, design and threat model docs plus a verify skill
+- PR #60 (2026-12-28): minor and patch dependency group
 
 ## In progress
 
-- PR #28 waiting for its gate on the evidence commit, then merge
+_none recorded_
 
 ## Tests (agent-reported)
 
