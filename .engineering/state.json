@@ -1,7 +1,7 @@
 {
   "stateVersion": 1,
-  "revision": 9,
-  "checkpointId": "repair-schema-2026-11-12",
+  "revision": 10,
+  "checkpointId": "handoff-refresh-2026-12-28",
   "projectId": "one-small-studio",
   "repository": "https://github.com/WasteOfADrumBum/one-small-studio",
   "hub": "https://github.com/WasteOfADrumBum/one-small-engineering",
@@ -10,35 +10,24 @@
     "independentVerification": "none"
   },
   "recorded": {
-    "branch": "claude/project-thread-s54c2v",
-    "commit": "a0e4ed69ad00d124d2b3c505b3c2e8e8cd3ec4c1",
-    "recordedAt": "2026-11-12T02:08:48Z"
+    "branch": "main",
+    "commit": "c19e3059387c9419bccc7fd7104188a6b9392f75",
+    "recordedAt": "2026-12-28T16:14:09Z"
   },
   "development": {
-    "milestone": "Post-release polish",
-    "activeTask": {
-      "id": "studio-pr-30",
-      "title": "PR #30: condense the story timeline (transport row, Era/Year ruler, tracks) on phones only"
-    },
-    "workingBranch": "claude/project-thread-s54c2v",
-    "activePr": 30,
+    "milestone": "Studio 1.0 released and owner-approved; maintenance",
+    "activeTask": null,
+    "workingBranch": "main",
+    "activePr": null,
     "lastCompleted": [
-      "PR #30 opened: phone-only (<=48em) condensed timeline in Story.module.css; story section screenshots at 1024/1279/1440/2318 byte-identical before and after",
-      "PR #28 merged to main as c833e03 (CI/CD in pinned Playwright image)",
-      "PR #24 merged by Joshua Small as ad79b90 (2026-11-06 17:34 UTC): parallel CI with one gate, Firefox/WebKit critical journeys, real-API browser tests, security scans, CodeQL, production smoke",
-      "Production deployment dpl_4wTowxZNhSNuX6xEPfEyiUuwTXR6 from ad79b90 READY; no runtime errors in the following hour (Vercel MCP)",
-      "Production smoke from the deployment event passed: 13 ok, 0 failed; browser 4 passed (run https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42262992396). First scheduled run passed (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42270297999)",
-      "Failure path observed: dispatch with a never-live SHA opened issue #29 with the readiness label (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42265174080); a passing dispatch closed it (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42265321855)",
-      "Push CI on ad79b90: attempt 1 failed in Install Chromium (apt hung, no test ran), attempt 2 green (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42262920215)",
-      "PR #28: browser, cross-browser and smoke jobs run in mcr.microsoft.com/playwright:v1.63.0-noble pinned by digest; scripts/ci/playwright-image.test.ts keeps it matched to package.json.",
-      "CI jobs green in the container (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42265165091); smoke job green in the container from a dispatch on the PR branch against production (https://github.com/WasteOfADrumBum/one-small-studio/actions/runs/42270867413)",
-      "Score recorded in docs/ci/requirements-evidence.md: 89/100; remaining 11 are two owner settings",
-      "PR #21 merged by Joshua Small as 4c46d0d: acceptance record shows checks A (headers) and B (screen reader) as owner-reported tested",
-      "Share card: public/og-image.png redrawn from scripts/og-image/card.html (npm run og:image); twitter:* tags added; src/lib/share-card.test.ts (PR #22, merged as 6268635)",
-      "Owner-reported (Joshua Small, project thread, 2026-11-02 18:15 UTC): 'A and B were tested' (live headers check and screen reader check); no failures reported. Recorded in the acceptance record (PR #21)"
+      "PR #30 (phone timeline) merged 2026-11-06",
+      "Dec 2026 audit PRs merged: #49 vercel.app redirect, #50 SECURITY.md and ruleset file, #51, #52 semver, #55",
+      "PR #53 (2026-12-19): ModsPack release check in advisory mode",
+      "PR #59 (2026-12-26): product, design and threat model docs plus a verify skill",
+      "PR #60 (2026-12-28): minor and patch dependency group"
     ],
-    "inProgress": ["PR #28 waiting for its gate on the evidence commit, then merge"],
-    "nextAction": "Merge PR #28 after its gate passes; check its push run on main and the deployment smoke. Owner: turn on Vercel Deployment Checks for gate and add a main ruleset (docs/ci/README.md)."
+    "inProgress": [],
+    "nextAction": "Nothing queued for agents. Next options are owner calls in ROADMAP (items 3 and 4)."
   },
   "decisions": {
     "made": [
@@ -94,8 +83,8 @@
       "CI/CD exceptions and review dates: docs/ci/exceptions.md (review by 2027-05-05)"
     ],
     "unresolved": [
-      "Whether one-small-studio.vercel.app should be public (ROADMAP item 3)",
-      "Release version number (owner decision)"
+      "vercel.app address protection (ROADMAP item 3, owner)",
+      "Talkback error alerting (ROADMAP item 4, owner)"
     ]
   },
   "verification": {
@@ -181,18 +170,16 @@
   "handoff": {
     "lastAgent": {
       "tool": "Claude Code",
-      "model": null
+      "model": "claude-opus-5-5"
     },
-    "checkpointedAt": "2026-11-12T02:08:48Z",
+    "checkpointedAt": "2026-12-28T16:14:09Z",
     "unfinished": [
-      "PR #30 waiting for CI gate and Joshua Small's review of the condensed phone timeline"
+      "Owner: confirm Vercel Deployment Checks is on for gate (docs/ci/exceptions.md #6)",
+      "Owner: Standard Deployment Protection on the vercel.app address so the 308 redirect is visible (ROADMAP item 3)",
+      "Owner: error alerting for failed talkback sends, wanted or not (ROADMAP item 4)"
     ],
-    "blockers": [
-      "Vercel Deployment Checks for gate: dashboard-only, owner (B1)",
-      "main ruleset (require PR + gate, block force push/deletion): no tool in this environment can create it, owner (E1, E2)",
-      "Release version number not chosen (owner)"
-    ],
-    "continuation": "Check PR #30 on GitHub: CI gate, then Joshua Small's feedback on the phone timeline. Desktop/ultrawide must stay pixel-identical. Owner settings in handoff.blockers still apply.",
+    "blockers": [],
+    "continuation": "Trust GitHub over this file. Context docs: docs/PRODUCT.md, docs/DESIGN.md, docs/SECURITY.md (threat model), .claude/skills/verify/SKILL.md. Protect main ruleset is active (checked 2026-12-28). CI/CD exceptions review by 2027-05-05.",
     "uncommittedWorkOutsideCheckpoint": "none",
     "persistedBy": "local-file"
   }
