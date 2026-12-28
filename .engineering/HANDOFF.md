@@ -1,26 +1,26 @@
-<!-- generated from .engineering/state.json (revision 9) -->
+<!-- generated from .engineering/state.json (revision 10) -->
 
 # Handoff: one-small-studio
 
 Read this, then **verify against GitHub** (branch head, open PRs, CI) before continuing. Nothing below is independently verified.
 
-- Checkpoint: revision 9, `repair-schema-2026-11-12`, 2026-11-12T02:08:48Z by Claude Code
+- Checkpoint: revision 10, `handoff-refresh-2026-12-28`, 2026-12-28T16:14:09Z by Claude Code (claude-opus-5-5)
 - Written by: a local edit that the agent then pushed; confirm the branch head matches
 - Uncommitted work outside this checkpoint: **none**
 
 ## Continue with
 
-Check PR #30 on GitHub: CI gate, then Joshua Small's feedback on the phone timeline. Desktop/ultrawide must stay pixel-identical. Owner settings in handoff.blockers still apply.
+Trust GitHub over this file. Context docs: docs/PRODUCT.md, docs/DESIGN.md, docs/SECURITY.md (threat model), .claude/skills/verify/SKILL.md. Protect main ruleset is active (checked 2026-12-28). CI/CD exceptions review by 2027-05-05.
 
 ## Unfinished
 
-- PR #30 waiting for CI gate and Joshua Small's review of the condensed phone timeline
+- Owner: confirm Vercel Deployment Checks is on for gate (docs/ci/exceptions.md #6)
+- Owner: Standard Deployment Protection on the vercel.app address so the 308 redirect is visible (ROADMAP item 3)
+- Owner: error alerting for failed talkback sends, wanted or not (ROADMAP item 4)
 
 ## Blockers
 
-- Vercel Deployment Checks for gate: dashboard-only, owner (B1)
-- main ruleset (require PR + gate, block force push/deletion): no tool in this environment can create it, owner (E1, E2)
-- Release version number not chosen (owner)
+_none recorded_
 
 ## Decisions
 
@@ -42,5 +42,5 @@ Check PR #30 on GitHub: CI gate, then Joshua Small's feedback on the phone timel
 
 ## Unresolved decisions
 
-- Whether one-small-studio.vercel.app should be public (ROADMAP item 3)
-- Release version number (owner decision)
+- vercel.app address protection (ROADMAP item 3, owner)
+- Talkback error alerting (ROADMAP item 4, owner)
