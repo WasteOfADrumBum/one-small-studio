@@ -1,4 +1,4 @@
-<!-- generated from .engineering/state.json (revision 10); edit state.json through a checkpoint, not this file -->
+<!-- generated from .engineering/state.json (revision 11); edit state.json through a checkpoint, not this file -->
 
 # one-small-studio: development status
 
@@ -7,8 +7,8 @@ All values are **agent-reported**, not independently verified. Check GitHub befo
 - Milestone: Studio 1.0 released and owner-approved; maintenance
 - Active task: none recorded
 - Branch: `main`
-- Recorded commit: `c19e305` on `main`
-- Last checkpoint: 2026-12-28T16:14:09Z by Claude Code
+- Recorded commit: `68f64e7` on `main`
+- Last checkpoint: 2026-12-28T17:36:36Z by Claude Code (Claude Duet)
 
 ## Next action
 
@@ -21,6 +21,7 @@ Nothing queued for agents. Next options are owner calls in ROADMAP (items 3 and 
 - PR #53 (2026-12-19): ModsPack release check in advisory mode
 - PR #59 (2026-12-26): product, design and threat model docs plus a verify skill
 - PR #60 (2026-12-28): minor and patch dependency group
+- PR #63 (2026-12-28): AI provenance adopted: agents sign commits (AI-Agent trailers), fill the PR Provenance section and append .engineering/PROVENANCE.md; advisory Provenance check added
 
 ## In progress
 
