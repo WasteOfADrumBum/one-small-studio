@@ -1,6 +1,6 @@
 import { usePlayer } from '@/lib/player';
 import { usePower } from '@/lib/power';
-import { formatTime } from '@/lib/soundcloud';
+import { formatTime, hasDuration } from '@/lib/soundcloud';
 import classes from './TrackList.module.css';
 
 type TrackListProps = {
@@ -77,7 +77,12 @@ export function TrackList({ variant, label }: TrackListProps) {
                   {isPlaying ? '▶' : String(i + 1).padStart(2, '0')}
                 </span>
                 <span className={classes.title}>{track.title}</span>
-                <span className={classes.time}>{formatTime(track.duration)}</span>
+                <span
+                  className={classes.time}
+                  aria-hidden={hasDuration(track.duration) ? undefined : true}
+                >
+                  {formatTime(track.duration)}
+                </span>
               </button>
             </li>
           );
