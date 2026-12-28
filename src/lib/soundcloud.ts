@@ -103,7 +103,14 @@ export function artwork(sound: ScSound): string | null {
   return url ? url.replace('-large.', '-t500x500.') : null;
 }
 
+/** True when SoundCloud has sent a real length; later tracks of a long set arrive without one. */
+export function hasDuration(ms: number | undefined): ms is number {
+  return typeof ms === 'number' && Number.isFinite(ms) && ms > 0;
+}
+
+/** m:ss, or --:-- while the length is still unknown (never NaN:NaN). */
 export function formatTime(ms: number): string {
+  if (!Number.isFinite(ms) || ms < 0) return '--:--';
   const total = Math.floor(ms / 1000);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }

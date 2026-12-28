@@ -8,7 +8,7 @@ import {
 import { releases } from '@/content/releases';
 import { usePlayer } from '@/lib/player';
 import { usePower } from '@/lib/power';
-import { formatTime, oembed } from '@/lib/soundcloud';
+import { formatTime, hasDuration, oembed } from '@/lib/soundcloud';
 import { site } from '@/lib/site';
 import { RecordSleeve } from './RecordSleeve';
 import { SectionHeader } from './SectionHeader';
@@ -81,6 +81,7 @@ export function Catalog() {
   const release = album;
   const ready = status === 'ready' && tracks.length > 0;
   const runtime = tracks.reduce((sum, t) => sum + t.duration, 0);
+  const lengthKnown = tracks.every((t) => hasDuration(t.duration));
 
   if (!release) return null;
 
@@ -163,7 +164,7 @@ export function Catalog() {
                   <dt>Length</dt>
                   <dd>
                     {ready
-                      ? `${tracks.length} tracks · ${formatTime(runtime)}`
+                      ? `${tracks.length} tracks${lengthKnown ? ` · ${formatTime(runtime)}` : ''}`
                       : `${release.tracks?.length} tracks${release.runtime ? ` · ${release.runtime}` : ''}`}
                   </dd>
                 </div>
